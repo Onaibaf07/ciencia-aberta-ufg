@@ -1368,12 +1368,12 @@
       </div>
       <div id="f5b" class="fade" style="display:none">
         <div class="fig-t">Repositórios institucionais entre universidades federais</div>
-        <div class="micro" style="margin-bottom:1.1rem">Publicações e dados científicos</div>
+        <div class="micro" style="margin-bottom:1.1rem">Publicações e dados científicos · UFG em destaque, demais em ordem alfabética</div>
         <div class="mx">
           <div class="mh"><span>Instituição</span><span>Publica&shy;ções</span><span>Dados</span></div>
           <div id="mxRows"></div>
         </div>
-        <p class="src">Fontes: re3data, registro r3d100014860 (RDP/UFG, Dataverse, DOI); Repositório Institucional da UFG, consulta de 20 nov. 2026 (21.677 itens); registros re3data de Unifesp e UFABC; UFES, ata da 1ª reunião da comissão de dados científicos e ciência aberta, 24 mar. 2026.</p>
+        <p class="src">Fontes: re3data, registro r3d100014860 (RDP/UFG, Dataverse, DOI); Repositório Institucional da UFG, consulta de 20 nov. 2026 (21.677 itens); registros re3data de Unifesp e UFABC; UFES, ata da 1ª reunião da comissão de dados científicos e ciência aberta, 24 mar. 2026. Círculo cheio: em funcionamento; meio círculo: em instalação. A ordem das linhas não indica classificação.</p>
       </div>
       <div id="f5e" class="fade" style="display:none">
         <div class="fig-t">O repositório de dados científicos em uso</div>
@@ -2437,10 +2437,10 @@ scrolly("s4",function(i){ spineTo(i); });
 var pdi=[];
 (function(){ var u=q("#unitsPDI"); for(var i=0;i<56;i++){var d=document.createElement("i");u.appendChild(d);pdi.push(d);} })();
 (function(){
-  var rows=[{n:"Unifesp",s:"Domus Dados · Dataverse",p:1,d:1},
+  var rows=[{n:"UFG",s:"Repositório Institucional, 21.677 itens; RDP/UFG em Dataverse desde 2024",p:1,d:1,g:1},
             {n:"UFABC",s:"Repositório de Dados · Dataverse",p:1,d:1},
-            {n:"UFG",s:"Repositório Institucional, 21.677 itens; RDP/UFG em Dataverse desde 2024",p:1,d:1,g:1},
-            {n:"UFES",s:"RiUfes desde 2010; Dataverse em instalação e testes",p:1,d:2}];
+            {n:"UFES",s:"RiUfes desde 2010; Dataverse em instalação e testes",p:1,d:2},
+            {n:"Unifesp",s:"Domus Dados · Dataverse",p:1,d:1}];
   var c=q("#mxRows");
   rows.forEach(function(r){
     var d=document.createElement("div"); d.className="mr"+(r.g?" gap":"");
