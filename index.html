@@ -933,6 +933,11 @@
   .shots-ufg .shot figcaption b{font-size:.95rem}
   @media (max-width:760px){.shots-ufg{grid-template-columns:1fr;max-width:440px}}
   @media (prefers-reduced-motion: reduce){.shots-ufg .shot .body img{transition:none}}
+
+  /* cadeado do G: fechado ao entrar, abre com a rolagem */
+  .g-lock{--o:0}
+  .g-lock .gl-shk,.thanks.in .g-lock .gl-shk{transition:transform .12s linear;
+    transform:translateY(calc(var(--o) * -4%)) rotate(calc(var(--o) * 19deg))}
 </style>
 </head>
 <body>
@@ -1982,7 +1987,7 @@
 <section data-scene="Contato" class="contact-final">
   <div class="contact-grid">
     <div class="contact-copy">
-            <h2 class="thanks rv" aria-label="Obrigado, UFG!">Obrigado, UF<span class="g-lock" aria-hidden="true"><svg viewBox="0 0 100 158.4" xmlns="http://www.w3.org/2000/svg"><path class="gl-shk" d="M 16.5 50 V 42 A 33.5 33.5 0 0 1 83.5 42 V 70" fill="none" stroke="#F4822A" stroke-width="16" stroke-linecap="butt"/><circle cx="50" cy="108.4" r="42" fill="none" stroke="#F4822A" stroke-width="16.6"/><circle cx="50" cy="108.4" r="13.5" fill="#F4822A"/></svg></span>!</h2>
+            <h2 class="thanks rv" aria-label="Obrigado, UFG!">Obrigado, UF<span class="g-lock" aria-hidden="true"><svg viewBox="0 0 100 158.4" xmlns="http://www.w3.org/2000/svg"><path class="gl-shk" d="M 16.5 72 V 42 A 33.5 33.5 0 0 1 83.5 42 V 72" fill="none" stroke="#F4822A" stroke-width="16" stroke-linecap="butt"/><circle cx="50" cy="108.4" r="42" fill="none" stroke="#F4822A" stroke-width="16.6"/><circle cx="50" cy="108.4" r="13.5" fill="#F4822A"/></svg></span>!</h2>
       <div class="who rv">Fabiano Couto Corrêa da Silva</div>
       <div class="mail rv">Fabiano.C.Silva@UFES.br</div>
       <div class="share-label rv">Acesse a versão pública da apresentação</div>
@@ -3535,6 +3540,27 @@ if(reduce){ assemble(); setP(1); } else requestAnimationFrame(function(){ setTim
   new MutationObserver(sync).observe(wrap, {attributes:true, attributeFilter:["class"]});
   items.forEach(function(it){ new MutationObserver(sync).observe(it.g, {attributes:true, attributeFilter:["class"]}); });
   sync();
+})();
+</script>
+
+<script>
+(function(){
+  var lk = document.querySelector(".thanks .g-lock"); if(!lk) return;
+  var h = lk.closest(".thanks");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){ lk.style.setProperty("--o", 1); return; }
+  var tk = false;
+  function upd(){
+    tk = false;
+    var r = h.getBoundingClientRect(), H = window.innerHeight;
+    var o = (H*0.95 - r.top) / (H*0.5);
+    o = Math.max(0, Math.min(1, o));
+    o = o < .5 ? 4*o*o*o : 1 - Math.pow(-2*o+2, 3)/2;
+    lk.style.setProperty("--o", o.toFixed(3));
+  }
+  window.addEventListener("scroll", function(){ if(!tk){ tk = true; requestAnimationFrame(upd); } }, {passive:true});
+  window.addEventListener("resize", upd);
+  upd();
 })();
 </script>
 </body>
