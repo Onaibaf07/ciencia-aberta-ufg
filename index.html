@@ -961,7 +961,7 @@
 
   <div class="capa-puzzle" id="capaPuzzle">
     <svg id="svgPuzzle" viewBox="-90 -90 1380 780" role="img" aria-label="Quebra-cabeça aberto com onze fotografias da UFG e uma peça laranja com o cadeado aberto do acesso aberto, que se encaixa conforme a página é rolada"></svg>
-    <p class="capa-legenda" id="capaLegenda">Onze peças da UFG já estão na mesa. Falta encaixar os dados científicos.</p>
+    <p class="capa-legenda" id="capaLegenda"></p>
   </div>
 
   <div class="capa-faixa rv d1">
@@ -3396,7 +3396,7 @@ P.forEach(function(d,i){
   g.addEventListener("mouseenter",on); g.addEventListener("mouseleave",off); g.addEventListener("click",on);
   groups.push(g); layer.appendChild(g);
 });
-var L0 = "Onze peças da UFG já estão na mesa. Role a página para encaixar os <b>dados científicos</b>.";
+var L0 = "";
 var L1 = "Peça no lugar: com os <b>dados científicos</b> abertos, a pesquisa da UFG fica completa e verificável.";
 if(leg){ leg.innerHTML = L0; base = L0; }
 var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
